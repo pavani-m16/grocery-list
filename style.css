@@ -1,0 +1,87 @@
+
+:root{
+  --accent1: #ff512f;
+  --accent2: #f09819;
+  --card-bg: #fffefb;
+  --muted: #666;
+  --container-max: 1100px;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+  background: linear-gradient(135deg, #fff7ec 0%, #fff1e0 100%);
+  color:#222;
+}
+
+/* header */
+.app-header{
+  display:flex;align-items:center;gap:12px;padding:12px 18px;
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  color:white;position:sticky;top:0;z-index:20;
+}
+.address-btn{
+  display:flex;align-items:center;gap:8px;background:transparent;border:none;color:white;
+  font-weight:600;padding:6px 8px;border-radius:10px;cursor:pointer;
+}
+.address-btn .pin{font-size:18px}
+.address-btn .edit{opacity:0.8;font-size:12px}
+.search-wrap{flex:1;display:flex;align-items:center;gap:8px;justify-content:center}
+.search-wrap input{
+  width:70%;max-width:640px;padding:10px 14px;border-radius:28px;border:none;outline:none;
+  font-size:15px;background:white;
+  box-shadow:0 3px 10px rgba(0,0,0,0.12);
+}
+.mic{background:transparent;border:none;font-size:18px;cursor:pointer}
+
+/* banner */
+.banner{padding:20px 18px}
+.banner-inner{max-width:var(--container-max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.banner-text h1{margin:0;font-size:20px;color:#fff}
+.banner-text p{margin:6px 0 0;color:#fffccf}
+.cta{background:white;color:var(--accent1);padding:10px 16px;border-radius:24px;border:none;font-weight:700;cursor:pointer}
+
+/* categories horizontal */
+.categories{display:flex;gap:10px;overflow-x:auto;padding:12px 18px;background:transparent}
+.categories button{flex:0 0 auto;background:linear-gradient(90deg,#fff,#fff);padding:8px 14px;border-radius:22px;border:none;box-shadow:0 2px 6px rgba(0,0,0,0.08);cursor:pointer;font-weight:600}
+
+/* main area: products + cart */
+.main-area{max-width:var(--container-max);margin:18px auto;display:grid;grid-template-columns:1fr 340px;gap:20px;padding:0 18px}
+.items-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{
+  background:var(--card-bg);border-radius:14px;padding:12px;box-shadow:0 6px 18px rgba(0,0,0,0.06);overflow:hidden;transition:transform .18s;
+}
+.card:hover{transform:translateY(-6px)}
+.card img{width:100%;height:140px;object-fit:cover;border-radius:10px}
+.card .title{font-weight:700;margin:10px 0 4px}
+.card .price-row{display:flex;align-items:center;gap:8px;justify-content:center}
+.orig{color:var(--muted);text-decoration:line-through;font-size:13px}
+.discount{background:linear-gradient(90deg,#ff6e3a,#ff9a3c);color:white;padding:6px 8px;border-radius:10px;font-weight:700}
+.add-btn{margin-top:10px;background:var(--accent1);border:none;color:white;padding:10px;border-radius:10px;width:100%;cursor:pointer;font-weight:700}
+
+/* cart area */
+.cart-area{background:white;padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.05)}
+.cart-list{list-style:none;padding:0;margin:8px 0 12px;max-height:320px;overflow:auto}
+.cart-list li{display:flex;justify-content:space-between;align-items:center;padding:8px;border-radius:8px;background:#fbfbfb;margin-bottom:8px}
+.cart-list button{background:transparent;border:none;font-size:16px;cursor:pointer}
+.cart-summary{font-size:18px;font-weight:700;padding:12px 0;border-top:1px dashed #eee}
+.checkout{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.checkout select{padding:10px;border-radius:8px;border:1px solid #ddd}
+.place-order{background:#27ae60;color:white;padding:12px;border-radius:10px;border:none;font-weight:800;cursor:pointer}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;z-index:60}
+.hidden{display:none}
+.modal-card{background:white;padding:18px;border-radius:12px;max-width:520px;width:90%}
+.modal-card input{width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;margin:10px 0}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;align-items:center}
+.modal-actions button{padding:8px 12px;border-radius:8px;border:none;cursor:pointer}
+.modal-actions .primary{background:var(--accent1);color:white;font-weight:700}
+
+/* footer */
+.app-footer{text-align:center;padding:14px 0;color:#fff;background:linear-gradient(90deg,var(--accent1),var(--accent2));margin-top:18px;border-radius:10px}
+
+@media (max-width:980px){
+  .main-area{grid-template-columns:1fr}
+  .cart-area{order:2}
+}

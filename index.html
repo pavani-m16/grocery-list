@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Grocery Express — Festival Sale</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="top-left">
+      <button id="addressBtn" class="address-btn" title="Click to edit address">
+        <span class="pin">📍</span>
+        <span id="addressText">Tap to add delivery address</span>
+        <span class="edit">✎</span>
+      </button>
+    </div>
+
+    <div class="search-wrap">
+      <input id="searchInput" type="search" placeholder="Restaurant name or a dish..." />
+      <button id="micBtn" class="mic">🎤</button>
+    </div>
+  </header>
+
+  <section class="banner">
+    <div class="banner-inner">
+      <div class="banner-text">
+        <h1>🎉 FLAT 50% OFF — Festival Offer</h1>
+        <p>On selected cakes, sweets, biryani & more. Hurry — limited time!</p>
+      </div>
+      <button id="orderNow" class="cta">Order now</button>
+    </div>
+  </section>
+
+  <nav class="categories" id="categoryBar">
+    <!-- dynamic category buttons -->
+  </nav>
+
+  <main class="main-area">
+    <section id="itemsGrid" class="items-grid"></section>
+
+    <aside class="cart-area">
+      <h3>Your Cart</h3>
+      <ul id="cartList" class="cart-list"></ul>
+      <div class="cart-summary">
+        <div>Total: ₹<span id="totalPrice">0</span></div>
+      </div>
+
+      <div class="checkout">
+        <label for="paymentSelect">Payment method</label>
+        <select id="paymentSelect">
+          <option value="gpay">Google Pay (UPI)</option>
+          <option value="paytm">Paytm</option>
+          <option value="credit">Credit Card</option>
+          <option value="debit">Debit Card</option>
+          <option value="cod">Cash on Delivery</option>
+        </select>
+
+        <div class="delivery-info">
+          <strong>Delivery partner:</strong> Ramesh — 📞 <span id="deliveryPhone">+91 98765 43210</span>
+        </div>
+
+        <button id="placeOrder" class="place-order">Place Order</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Address modal -->
+  <div id="addressModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Delivery address</h3>
+      <input id="addressInput" placeholder="Enter full delivery address (house, street, city, pincode)" />
+      <div class="modal-actions">
+        <button id="useGeo">Use my location</button>
+        <button id="saveAddress" class="primary">Save</button>
+        <button id="closeModal">Close</button>
+      </div>
+      <small class="note">Saved locally in your browser.</small>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    © 2025 Grocery Express • Festival Sale
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
